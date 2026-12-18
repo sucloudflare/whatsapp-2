@@ -1,0 +1,30 @@
+name: Unpack project archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project into repository root
+        shell: bash
+        run: |
+          rm -rf unpacked
+          mkdir unpacked
+          unzip -q wa-mirror.zip -d unpacked
+          root=$(find unpacked -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          cp -R "$root"/. .
+          rm -rf unpacked wa-mirror.zip
+
+      - name: Commit extracted project
+        uses: stefanzweifel/git-auto-commit-action@v6
+        with:
+          commit_message: "Extract WhatsApp 2 project from archive"
+          branch: main
