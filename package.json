@@ -1,0 +1,42 @@
+{
+  "name": "wa-mirror",
+  "version": "2.1.0",
+  "description": "Espelho self-hosted do WhatsApp Web: controle e monitore uma sessão do WhatsApp de qualquer navegador da sua rede, via WebSocket autenticado.",
+  "main": "src/index.js",
+  "bin": {
+    "wa-mirror": "bin/wa-mirror.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "public",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/cli.js && node --check public/app.js",
+    "prepublishOnly": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-web",
+    "websocket",
+    "self-hosted",
+    "mirror"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.26.0",
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WA Mirror</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <h1>WA Mirror</h1>
+      <p class="muted">Entre com o token de acesso deste servidor.</p>
+      <label for="token">Token de acesso</label>
+      <input id="token" type="password" autocomplete="current-password" required>
+      <button type="submit" class="primary">Entrar</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <main id="app" class="app" hidden>
+    <aside class="sidebar">
+      <header class="sidebar-head">
+        <h1>WA Mirror</h1>
+        <span id="status-pill" class="pill" data-state="offline">Offline</span>
+      </header>
+
+      <form id="new-chat-form" class="new-chat">
+        <input id="new-chat-input" type="text" inputmode="tel" placeholder="Número com DDI, ex. 5511999999999" aria-label="Número para nova conversa">
+        <button type="submit">Abrir</button>
+      </form>
+
+      <input id="chat-filter" type="search" placeholder="Filtrar conversas" aria-label="Filtrar conversas">
+      <ul id="chat-list" class="chat-list"></ul>
+
+      <footer class="sidebar-foot">
+        <button id="btn-wa-logout" type="button" class="ghost">Desconectar WhatsApp</button>
+        <button id="btn-signout" type="button" class="ghost">Sair</button>
+      </footer>
+    </aside>
+
+    <section class="conversation">
+      <div id="qr-card" class="qr-card" hidden>
+        <h2>Conecte seu WhatsApp</h2>
+        <ol class="steps">
+          <li>Abra o WhatsApp no celular</li>
+          <li>Toque em Aparelhos conectados</li>
+          <li>Toque em Conectar um aparelho e leia o código</li>
+        </ol>
+        <img id="qr-img" alt="QR Code para conectar o WhatsApp" width="260" height="260">
+      </div>
+
+      <p id="empty" class="empty">Selecione uma conversa ou abra um número novo.</p>
+
+      <div id="chat-view" class="chat-view" hidden>
+        <header class="chat-head">
+          <button id="btn-back" type="button" class="ghost back" aria-label="Voltar para conversas">Voltar</button>
+          <h2 id="chat-title"></h2>
+        </header>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="attachment" class="attachment" hidden>
+          <span id="attachment-name"></span>
+          <button id="btn-attachment-clear" type="button" class="ghost">Remover</button>
+        </div>
+        <form id="composer" class="composer">
+          <button id="btn-attach" type="button" class="ghost" aria-label="Anexar arquivo">Anexar</button>
+          <input id="file" type="file" hidden>
+          <input id="text" type="text" placeholder="Escreva uma mensagem" autocomplete="off" aria-label="Mensagem">
+          <button id="send" type="submit" class="primary">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+services:
+  wa-mirror:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+    ports:
+      # Só o próprio computador acessa. Para a rede local, troque por "8080:8080"
+      # (de preferência atrás de um proxy reverso com HTTPS).
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - wa-data:/data
+    shm_size: "1gb"   # o Chromium precisa de memória compartilhada
+
+volumes:
+  wa-data:
