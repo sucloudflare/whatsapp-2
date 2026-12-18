@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   unpack:
@@ -21,6 +20,7 @@ jobs:
           mkdir unpacked
           unzip -q wa-mirror.zip -d unpacked
           root=$(find unpacked -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          rm -rf "$root/.github"
           cp -R "$root"/. .
           rm -rf unpacked wa-mirror.zip
 
